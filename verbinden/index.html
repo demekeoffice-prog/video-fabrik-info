@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mit TikTok verbinden – Video-Fabrik</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1>Mit TikTok verbinden</h1>
+<p>Verbinde ein eigenes TikTok-Konto. Video-Fabrik darf danach nur selbst erstellte Videos als <b>Entwurf</b> in die TikTok-Inbox legen. Veröffentlicht wird immer von dir in der TikTok-App.</p>
+<button id="b">Mit TikTok verbinden</button>
+<script>
+const CLIENT_KEY='sbawr86opu9eaqxj7p';
+const REDIRECT='https://demekeoffice-prog.github.io/video-fabrik-info/callback/';
+document.getElementById('b').onclick=()=>{
+  const state=crypto.getRandomValues(new Uint32Array(2)).join('-');
+  const u=new URL('https://www.tiktok.com/v2/auth/authorize/');
+  u.search=new URLSearchParams({client_key:CLIENT_KEY,scope:'user.info.basic,video.upload',response_type:'code',redirect_uri:REDIRECT,state}).toString();
+  location.href=u;
+};
+</script>
+</body></html>
