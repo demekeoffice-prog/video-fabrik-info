@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verbunden – Video-Fabrik</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1 id="h">Konto verbunden ✅</h1>
+<p id="t">Kopiere diesen Code und gib ihn an Claude weiter. Er ist nur wenige Minuten gültig und nur einmal nutzbar.</p>
+<code id="c"></code>
+<button id="b">Kopieren</button>
+<script>
+const p=new URLSearchParams(location.search),code=p.get('code'),err=p.get('error');
+const c=document.getElementById('c'),b=document.getElementById('b');
+if(err){document.getElementById('h').textContent='Nicht verbunden';document.getElementById('t').textContent='TikTok meldet: '+(p.get('error_description')||err);c.remove();b.remove();}
+else if(!code){document.getElementById('h').textContent='Kein Code';document.getElementById('t').textContent='Diese Seite wird nach der TikTok-Anmeldung aufgerufen.';c.remove();b.remove();}
+else{c.textContent=JSON.stringify({code,state:p.get('state')||''});b.onclick=()=>navigator.clipboard.writeText(c.textContent).then(()=>b.textContent='Kopiert ✓');}
+</script>
+</body></html>
